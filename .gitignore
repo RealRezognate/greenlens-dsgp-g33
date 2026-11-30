@@ -10,6 +10,7 @@ data/cache/
 data/candidates/
 data/packs19/
 data/packs19_fu/
+data/packs19_p2/
 data/reading_packs*/
 data/sources/failed_links.csv
 
@@ -38,3 +39,4 @@ env/
 Thumbs.db
 desktop.ini
 *.log
+data/packs11/

@@ -5,6 +5,7 @@
 | `sources/` | Yes | `download_list_all.csv/.json`: every report link (company, year, type, URL, size, check status) |
 | `results/` | Yes | Extracted indicator CSVs |
 | `results/llm19/` | Yes | One CSV per company, 19 indicators × years (pass 1) |
+| `results/llm19_pass2/` | Yes | Same, after pass 2 (use these) |
 | `results/pilot/` | Yes | EVN and A2A method comparison (LLM vs rule-based) |
 | `reports/` | **No** | Local PDFs/XLSX, one folder per company (or use `GREENLENS_REPORTS`) |
 | `cache/`, `candidates/`, `packs19*/`, `reading_packs*/` | **No** | Intermediate files, rebuilt by the scripts |

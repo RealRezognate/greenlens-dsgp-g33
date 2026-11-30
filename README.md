@@ -25,7 +25,7 @@ from the annual and sustainability reports of EU-listed companies, and forecasts
 | Component | Status |
 |---|---|
 | Report collection (31+ companies, 2010–2025) | In progress: about 19.5 GB collected, gap-filling downloads running |
-| ESG indicator extraction | |
+| ESG indicator extraction (19 indicators) | Pass 2 done for 20 companies (2,433 values); human spot check pending |
 | Physical climate risk | Planned |
 | Forecasting | Planned |
 | Web application / dashboard | Planned |
@@ -35,10 +35,13 @@ from the annual and sustainability reports of EU-listed companies, and forecasts
 ```
 greenlens-dsgp-g33/
 ├── README.md               ← you are here
+├── CONTRIBUTING.md         ← how the team works with this repo (branches, pull requests)
 ├── requirements.txt        ← Python packages
 ├── docs/
 │   ├── indicators_spec.md       ← the 19 ESG indicators, units and extraction rules
-│   └── extraction_pipeline.md   ← how the extraction works, plus evaluation results
+│   ├── extraction_pipeline.md   ← how the extraction works, plus evaluation results
+│   ├── code_guide.md            ← what every script does and why
+│   └── progress_log.md          ← dated record of work done before the repo existed
 ├── src/
 │   └── extraction/         ← download, PDF text, page selection, rule-based baseline, scoring
 ├── data/
@@ -84,6 +87,7 @@ All scripts are in `src/extraction/` and are run from that folder (`cd src/extra
 | 3. Build reading packs | `python -c "import build_packs as b; b.build('<Company>')"` | `data/packs19/<Company>.txt` |
 | 4. LLM extraction | An LLM reads each pack and fills the 19-indicator CSV (see spec) | `data/results/llm19/<Company>_llm19.csv` |
 | 5. Follow-up packs for gaps | `python -c "import followup19 as f; f.build('<Company>', '<csv>')"` | `data/packs19_fu/<Company>.txt` |
+| 5b. Pass-2 packs (own-year + next-year comparatives) | `python pass2_packs.py [Company ...]` | `data/packs19_p2/<Company>.txt` |
 | 6. Validate and combine | `python validate19.py ../../data/results/llm19 ../../data/results/combined.csv` | combined CSV and a coverage report |
 | Baseline | `python candidates.py <Company>` then `python rule_extract.py <Company>` | `data/results/<Company>_rule_based.csv` |
 | Evaluation | `python score.py <Company> <method>` | precision / recall vs the team's manual CSV |
@@ -98,17 +102,21 @@ Details are in [docs/extraction_pipeline.md](docs/extraction_pipeline.md).
 See [data/README.md](data/README.md). In short: link lists and extracted CSVs are tracked; PDFs, caches
 and reading packs are not.
 
-Main output: `data/results/ALL_20_companies_19_indicators_pass1.csv`. It has 3,553 rows covering 20 companies,
-19 indicators and the years 2010–2025. Every row has `verification_status = "LLM (Claude agent), not human-checked"`.
+Main output: `data/results/ALL_20_companies_19_indicators_pass2.csv`. It has 5,757 rows covering 20 companies,
+19 indicators and the years 2010–2025, with 2,433 reported values. The pass-1 file is kept for comparison.
+Read the comparability warnings in [docs/extraction_pipeline.md](docs/extraction_pipeline.md) before modelling. Every row has `verification_status = "LLM (Claude agent), not human-checked"`.
 Rows marked `needs_review = 1` should be checked by a person before use.
 
 ## Team
 
-| Member | - |
+| Member | Role / area |
 |---|---|
-| Nelum Kumarasinghe | -|
-| Methuli Heenkenda | _add area_ |
-| Enara Wickramasinghe | _add area_ |
-| Wageesha Vihangana | _add area_ |
+| Nelum Kumarasinghe | ESG data extraction (20 companies), report collection |
+| _add name_ | _add area_ |
+| _add name_ | _add area_ |
+| _add name_ | _add area_ |
 
+## Contributing
 
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before pushing. In short: work on a branch, open a pull request
+and never commit PDFs, passwords or API keys.
